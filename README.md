@@ -2,6 +2,12 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## API configuration
+
+The API client uses `https://appointment-backend.onrender.com` by default and
+adds `/api/v1` to the URL. To use another backend, set `VITE_API_ORIGIN` to the
+backend origin only, without an `/api/v1` suffix.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

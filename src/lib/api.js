@@ -1,10 +1,10 @@
 import axios from "axios";
 
-const BASE = (
-    import.meta.env.VITE_API_URL ||
-    import.meta.env.VITE_LOCAL_API_URL ||
-    'https://appointment-backend.onrender.com/api/v1'
-).replace(/\/$/, '');
+const API_ORIGIN = (
+    import.meta.env.API_ORIGIN ||
+    'https://appointment-backend.onrender.com'
+).replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+const BASE = `${API_ORIGIN}/api/v1`;
 
 const TOKEN_KEY = 'appointment_token';
 
@@ -31,13 +31,17 @@ export async function api(path, { method = 'GET', body } = {}) {
     const token = getToken();
     let res;
     try {
-        res = await axios(BASE + path, {
+        res = await axios(`${BASE}${path}`, {
             method,
+            timeout: 60000,
             headers: { ...(body && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
             data: body,
             validateStatus: () => true,
         });
-    } catch {
+    } catch (error) {
+        if (axios.isAxiosError(error) && error.code === 'ECONNABORTED') {
+            throw new ApiError(0, 'The server did not respond in time. It may be waking up; please try again.');
+        }
         throw new ApiError(0, 'Cannot reach the server. Check your connection and that the API is running.');
     }
     const data = res.status === 204 ? null : res.data;
