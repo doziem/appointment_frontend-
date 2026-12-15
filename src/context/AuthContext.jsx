@@ -9,6 +9,7 @@ import {
 import { api, getToken, setToken } from "../lib/api.js";
 
 const AuthContext = createContext(null);
+
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {

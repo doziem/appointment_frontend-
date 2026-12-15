@@ -12,9 +12,9 @@ const MainContext = createContext({
   timezone: "",
 });
 
-export const useMeta = () => useContext(MainContext);
+export const useMain = () => useContext(MainContext);
 
-export function MetaProvider({ children }) {
+export function MainProvider({ children }) {
   const [meta, setMeta] = useState({
     today: localToday(),
     max_advance_days: 90,
