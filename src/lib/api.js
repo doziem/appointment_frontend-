@@ -1,6 +1,10 @@
 import axios from "axios";
 
-const BASE = (import.meta.env.API_URL || import.meta.env.LOCAL_API_URL).replace(/\/$/, '');
+const BASE = (
+    import.meta.env.VITE_API_URL ||
+    import.meta.env.VITE_LOCAL_API_URL ||
+    'https://appointment-backend.onrender.com/api/v1'
+).replace(/\/$/, '');
 
 const TOKEN_KEY = 'appointment_token';
 
