@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/* Tailwind CSS v4 directive; not a standard CSS at-rule. */
+/* stylelint-disable at-rule-no-unknown */
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --color-brand-50: #effaf5;
@@ -13,6 +15,7 @@
   --color-sand-100: #f3efe7;
   --color-sand-200: #e6dfd0;
 }
+/* stylelint-enable at-rule-no-unknown */
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
