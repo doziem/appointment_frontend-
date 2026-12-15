@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (!getToken()) return;
-    api("/auth/me")
+    api("/api/v1/auth/me")
       .then((r) => setUser(r.user))
       .catch(() => setToken(null))
       .finally(() => setLoading(false));
@@ -42,14 +42,14 @@ export function AuthProvider({ children }) {
   const login = useCallback(
     async (email, password) =>
       finish(
-        await api("/auth/v1/login", { method: "POST", body: { email, password } }),
+        await api("/api/v1/auth/login", { method: "POST", body: { email, password } }),
       ),
     [finish],
   );
 
   const register = useCallback(
     async (data) =>
-      finish(await api("/auth/v1/register", { method: "POST", body: data })),
+      finish(await api("/api/v1/auth/register", { method: "POST", body: data })),
     [finish],
   );
   const logout = useCallback(() => {

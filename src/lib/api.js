@@ -1,7 +1,6 @@
 import axios from "axios";
 
-const BASE = (import.meta.env.API_URL ||'http://localhost:4000'
-).replace(/\/$/, '');
+const BASE = (import.meta.env.API_URL || import.meta.env.LOCAL_API_URL).replace(/\/$/, '');
 
 const TOKEN_KEY = 'appointment_token';
 
