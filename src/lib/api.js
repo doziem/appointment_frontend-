@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const BASE = (import.meta.env.API_URL || '/api').replace(/\/$/, '');
+const BASE = (import.meta.env.API_URL ||'http://localhost:4000'
+).replace(/\/$/, '');
+
 const TOKEN_KEY = 'appointment_token';
 
 export const getToken = () => {
@@ -29,16 +31,14 @@ export async function api(path, { method = 'GET', body } = {}) {
         res = await axios(BASE + path, {
             method,
             headers: { ...(body && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
-            body: body ? JSON.stringify(body) : undefined,
+            data: body,
+            validateStatus: () => true,
         });
     } catch {
         throw new ApiError(0, 'Cannot reach the server. Check your connection and that the API is running.');
     }
-    let data = null;
-    if (res.status !== 204) {
-        try { data = await res.json(); } catch { /* not json */ }
-    }
-    if (!res.ok) {
+    const data = res.status === 204 ? null : res.data;
+    if (res.status < 200 || res.status >= 300) {
         if (res.status === 401 && token) window.dispatchEvent(new Event('auth:expired'));
         const detail = data?.details?.map((d) => `${d.field}: ${d.message}`).join('; ');
         throw new ApiError(res.status, detail ? `${data.error} (${detail})` : data?.error || `Request failed (${res.status})`, data?.details);

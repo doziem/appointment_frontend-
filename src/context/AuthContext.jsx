@@ -42,14 +42,14 @@ export function AuthProvider({ children }) {
   const login = useCallback(
     async (email, password) =>
       finish(
-        await api("/auth/login", { method: "POST", body: { email, password } }),
+        await api("/auth/v1/login", { method: "POST", body: { email, password } }),
       ),
     [finish],
   );
 
   const register = useCallback(
     async (data) =>
-      finish(await api("/auth/register", { method: "POST", body: data })),
+      finish(await api("/auth/v1/register", { method: "POST", body: data })),
     [finish],
   );
   const logout = useCallback(() => {
