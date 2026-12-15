@@ -2,7 +2,7 @@ import axios from "axios";
 
 const API_ORIGIN = (
     import.meta.env.API_ORIGIN ||
-    'https://appointment-backend.onrender.com'
+    'https://appointment-backend-ye88.onrender.com'
 ).replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
 const BASE = `${API_ORIGIN}/api/v1`;
 
