@@ -13,9 +13,75 @@ const Services = () => {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const load = () =>
+    api("/provider/services")
+      .then((r) => setItems(r.data))
+      .catch((e) => setError(e.message));
+  useEffect(() => {
+    load();
+  }, []);
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      if (editing) {
+        await api(`/provider/service/${editing.id}`, {
+          method: "PATCH",
+          body: form,
+        });
+        setNotice("Service updated successfully.");
+      } else {
+        await api("/provider/service", { method: "POST", body: form });
+        setNotice("Service added successfully.");
+      }
+      setForm(blank);
+      setEditing(null);
+      load();
+    } catch (e) {
+      setError(e.message);
+    }
+    setBusy(false);
+  };
+
+  const edit = (s) => {
+    setEditing(s.id);
+    setForm({
+      name: s.name,
+      description: s.description || "",
+      duration_minutes: s.duration_minutes,
+      price: s.price,
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const toggle = async (service) => {
+    try {
+      await api(`/provider/services/${service.id}`, {
+        method: "PATCH",
+        body: { is_active: !service.is_active },
+      });
+      load();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+  const remove = async (param) => {
+    if (!window.confirm(`Remove “${param.name}”?`)) return;
+    try {
+      const r = await api(`/provider/services/${param.id}`, {
+        method: "DELETE",
+      });
+      if (r.deactivated) setNotice(r.message);
+      load();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[360px_minmax(0,1fr)]">
-      <form className="card h-fit space-y-4">
+      <form onSubmit={submit} className="card h-fit space-y-4">
         <h2 className="text-lg font-bold">
           {editing ? "Edit service" : "Add a service"}
         </h2>
@@ -26,6 +92,7 @@ const Services = () => {
             minLength={2}
             maxLength={100}
             value={form.name}
+            onChange={set("name")}
             placeholder="e.g. Haircut"
           />
         </Field>
@@ -35,6 +102,7 @@ const Services = () => {
             rows={2}
             maxLength={500}
             value={form.description}
+            onChange={set("description")}
           />
         </Field>
         <div className="grid grid-cols-2 gap-3">
@@ -117,11 +185,24 @@ const Services = () => {
                   )}
                 </div>
                 <div className="flex gap-2">
-                  <button className="btn-secondary btn-sm">Edit</button>
-                  <button className="btn-secondary btn-sm">
+                  <button
+                    className="btn-secondary btn-sm"
+                    onClick={() => edit(service)}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    className="btn-secondary btn-sm"
+                    onClick={() => toggle(service)}
+                  >
                     {service.is_active ? "Hide" : "Show"}
                   </button>
-                  <button className="btn-danger btn-sm">Remove</button>
+                  <button
+                    className="btn-danger btn-sm"
+                    onClick={() => remove(service)}
+                  >
+                    Remove
+                  </button>
                 </div>
               </li>
             ))}
