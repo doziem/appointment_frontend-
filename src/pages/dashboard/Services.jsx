@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api.js";
 import { duration, money } from "../../lib/format.js";
-import { Alert, Empty, Field, Spinner } from "../../components/UIComponent.jsx";
+import { Alert, Empty, Field, Spinner } from "../../component/UIComponent.jsx";
 
 const blank = { name: "", description: "", duration_minutes: 60, price: "" };
 
