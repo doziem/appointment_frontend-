@@ -6,11 +6,11 @@ import { Link } from "react-router-dom";
 const Checklist = () => {
   const [s, setS] = useState(null);
   useEffect(() => {
-    Promise.all([api("/provider/services"), api("/provider/availability")])
+    Promise.all([api("/services"), api("/availability")])
       .then(([a, b]) =>
         setS({
-          services: a.data.some((x) => x.is_active),
-          hours: b.data.length > 0,
+          services: a.some((x) => x.is_active),
+          hours: b.length > 0,
         }),
       )
       .catch(() => {});

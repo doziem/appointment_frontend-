@@ -14,8 +14,8 @@ const Services = () => {
   const [busy, setBusy] = useState(false);
 
   const load = () =>
-    api("/provider/services")
-      .then((r) => setItems(r.data))
+    api("/services")
+      .then((services) => setItems(services))
       .catch((e) => setError(e.message));
   useEffect(() => {
     load();
@@ -27,13 +27,13 @@ const Services = () => {
     setError("");
     try {
       if (editing) {
-        await api(`/provider/service/${editing.id}`, {
-          method: "PATCH",
+        await api(`/services/${editing.id}`, {
+          method: "PUT",
           body: form,
         });
         setNotice("Service updated successfully.");
       } else {
-        await api("/provider/service", { method: "POST", body: form });
+        await api("/services", { method: "POST", body: form });
         setNotice("Service added successfully.");
       }
       setForm(blank);
@@ -57,9 +57,15 @@ const Services = () => {
   };
   const toggle = async (service) => {
     try {
-      await api(`/provider/services/${service.id}`, {
-        method: "PATCH",
-        body: { is_active: !service.is_active },
+      await api(`/services/${service.id}`, {
+        method: "PUT",
+        body: {
+          name: service.name,
+          description: service.description,
+          duration_minutes: service.duration_minutes,
+          price: service.price,
+          is_active: !service.is_active,
+        },
       });
       load();
     } catch (e) {
@@ -69,7 +75,7 @@ const Services = () => {
   const remove = async (param) => {
     if (!window.confirm(`Remove “${param.name}”?`)) return;
     try {
-      const r = await api(`/provider/services/${param.id}`, {
+      const r = await api(`/services/${param.id}`, {
         method: "DELETE",
       });
       if (r.deactivated) setNotice(r.message);
