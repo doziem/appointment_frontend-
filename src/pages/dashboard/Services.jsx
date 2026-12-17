@@ -20,7 +20,16 @@ const Services = () => {
   useEffect(() => {
     load();
   }, []);
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const set = (key) => (e) =>
+    setForm((form) => ({
+      ...form,
+      [key]:
+        key === "duration_minutes" || key === "price"
+          ? e.target.value === ""
+            ? ""
+            : Number(e.target.value)
+          : e.target.value,
+    }));
   const submit = async (e) => {
     e.preventDefault();
     setBusy(true);
@@ -121,6 +130,7 @@ const Services = () => {
               max={600}
               step={5}
               value={form.duration_minutes}
+              onChange={set("duration_minutes")}
             />
           </Field>
           <Field label="Price">
@@ -131,6 +141,7 @@ const Services = () => {
               min={0}
               step="0.01"
               value={form.price}
+              onChange={set("price")}
             />
           </Field>
         </div>
