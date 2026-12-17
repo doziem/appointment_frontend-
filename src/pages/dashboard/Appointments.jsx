@@ -37,7 +37,7 @@ const Appointments = () => {
   const [pending, setPending] = useState(null);
 
   const load = useCallback(() => {
-    api(`/appointments?when=${when}`)
+    api(`/appointment?when=${when}`)
       .then((r) => setItems(r.data))
       .catch((e) => setError(e.message));
   }, [when]);
@@ -50,7 +50,7 @@ const Appointments = () => {
     setBusy(true);
     setError("");
     try {
-      await api(`/appointments/${a.id}/status`, {
+      await api(`/appointment/${a.id}/status`, {
         method: "PATCH",
         body: { action, reason },
       });
