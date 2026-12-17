@@ -9,6 +9,10 @@ import Providers from "./pages/Providers.jsx";
 import ProviderDetail from "./pages/ProviderDetail.jsx";
 import DashboardLayout from "./pages/dashboard/DashboardLayout.jsx";
 import ProtectedRoute from "./component/ProtectedRoute.jsx";
+import Appointments from "./pages/dashboard/Appointments.jsx";
+import Services from "./pages/dashboard/Services.jsx";
+import Availability from "./pages/dashboard/Availability.jsx";
+import Profile from "./pages/dashboard/Profile";
 
 function App() {
   return (
@@ -26,7 +30,33 @@ function App() {
               <DashboardLayout />
             </ProtectedRoute>
           }
-        ></Route>
+        >
+          <Route index element={<Appointments />} />
+          <Route
+            path="services"
+            element={
+              <ProtectedRoute role="provider">
+                <Services />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="availability"
+            element={
+              <ProtectedRoute role="provider">
+                <Availability />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="profile"
+            element={
+              <ProtectedRoute role="provider">
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
