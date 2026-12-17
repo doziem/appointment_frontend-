@@ -54,13 +54,13 @@ const Services = () => {
     setBusy(false);
   };
 
-  const edit = (s) => {
-    setEditing(s.id);
+  const edit = (service) => {
+    setEditing(service.id);
     setForm({
-      name: s.name,
-      description: s.description || "",
-      duration_minutes: s.duration_minutes,
-      price: s.price,
+      name: service.name,
+      description: service.description || "",
+      duration_minutes: service.duration_minutes,
+      price: service.price,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -81,10 +81,10 @@ const Services = () => {
       setError(e.message);
     }
   };
-  const remove = async (param) => {
-    if (!window.confirm(`Remove “${param.name}”?`)) return;
+  const remove = async (service) => {
+    if (!window.confirm(`Remove “${service.name}”?`)) return;
     try {
-      const r = await api(`/services/${param.id}`, {
+      const r = await api(`/services/${service.id}`, {
         method: "DELETE",
       });
       if (r.deactivated) setNotice(r.message);
