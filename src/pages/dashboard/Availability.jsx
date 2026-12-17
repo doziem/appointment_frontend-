@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api.js";
 import { DAY_NAMES, formatTime } from "../../lib/format.js";
-import { Alert, Field, Spinner } from "../../components/UIComponent.jsx";
+import { Alert, Field, Spinner } from "../../component/UIComponent.jsx";
 
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
 
