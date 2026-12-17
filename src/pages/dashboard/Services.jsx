@@ -36,7 +36,7 @@ const Services = () => {
     setError("");
     try {
       if (editing) {
-        await api(`/services/${editing?.id}`, {
+        await api(`/services/${editing}`, {
           method: "PUT",
           body: form,
         });
