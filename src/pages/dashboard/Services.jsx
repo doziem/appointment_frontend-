@@ -61,6 +61,7 @@ const Services = () => {
       description: service.description || "",
       duration_minutes: service.duration_minutes,
       price: service.price,
+      is_active: service.is_active,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
