@@ -12,7 +12,7 @@ import ProtectedRoute from "./component/ProtectedRoute.jsx";
 import Appointments from "./pages/dashboard/Appointments.jsx";
 import Services from "./pages/dashboard/Services.jsx";
 import Availability from "./pages/dashboard/Availability.jsx";
-import Profile from "./pages/dashboard/Profile";
+import Profile from "./pages/dashboard/Profile.jsx";
 
 function App() {
   return (
