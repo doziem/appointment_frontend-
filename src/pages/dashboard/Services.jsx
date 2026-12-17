@@ -36,7 +36,7 @@ const Services = () => {
     setError("");
     try {
       if (editing) {
-        await api(`/services/${editing.id}`, {
+        await api(`/services/${editing?.id}`, {
           method: "PUT",
           body: form,
         });
@@ -55,7 +55,7 @@ const Services = () => {
   };
 
   const edit = (service) => {
-    setEditing(service.id);
+    setEditing(service?.id);
     setForm({
       name: service.name,
       description: service.description || "",
@@ -66,7 +66,7 @@ const Services = () => {
   };
   const toggle = async (service) => {
     try {
-      await api(`/services/${service.id}`, {
+      await api(`/services/${service?.id}`, {
         method: "PUT",
         body: {
           name: service.name,
