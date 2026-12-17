@@ -38,7 +38,7 @@ const Appointments = () => {
 
   const load = useCallback(() => {
     api(`/appointment?when=${when}`)
-      .then((r) => setItems(r.data))
+      .then((appointments) => setItems(appointments))
       .catch((e) => setError(e.message));
   }, [when]);
 

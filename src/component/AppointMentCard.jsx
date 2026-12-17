@@ -3,7 +3,7 @@ import { duration, formatLocal, money } from "../lib/format";
 import { StatusBadge } from "./UIComponent";
 
 const AppointmentCard = ({ appointment, role, onAction, busy }) => {
-  const w = formatLocal(appointment.start_local);
+  const start = formatLocal(appointment.start_local);
   const end = formatLocal(appointment.end_local).time;
   const provider = role === "provider";
   const live = ["pending", "confirmed"].includes(appointment.status);
@@ -13,9 +13,9 @@ const AppointmentCard = ({ appointment, role, onAction, busy }) => {
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={appointment.status} expired={expired} />
-          <span className="text-sm font-semibold">{w.date}</span>
+          <span className="text-sm font-semibold">{start.date}</span>
           <span className="text-sm text-stone-500">
-            {w.time} – {end}
+            {start.time} – {end}
           </span>
         </div>
         <p className="mt-2 font-semibold">
