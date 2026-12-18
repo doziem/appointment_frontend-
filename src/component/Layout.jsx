@@ -15,12 +15,16 @@ export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState({ pathname, open: false });
+  const open = menu.pathname === pathname && menu.open;
 
   useEffect(() => {
-    setOpen(false);
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const toggleMenu = () =>
+    setMenu({ pathname, open: !open });
+  const closeMenu = () => setMenu({ pathname, open: false });
 
   const link = ({ isActive }) =>
     `rounded-md px-3 py-2 text-sm font-medium ${isActive ? "text-brand-700" : "text-stone-600 hover:text-stone-900"}`;
@@ -39,7 +43,7 @@ export default function Layout() {
             className="rounded-md p-2 md:hidden"
             aria-label="Menu"
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            onClick={toggleMenu}
           >
             <svg
               viewBox="0 0 24 24"
@@ -57,12 +61,16 @@ export default function Layout() {
           <nav
             className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-1 border-b border-sand-200 bg-sand-50 px-4 py-3 md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0`}
           >
-            <NavLink to="/providers" className={link}>
+            <NavLink to="/providers" className={link} onClick={closeMenu}>
               Find a professional
             </NavLink>
             {user ? (
               <>
-                <NavLink to="/dashboard" className={link}>
+                <NavLink
+                  to="/dashboard"
+                  className={link}
+                  onClick={closeMenu}
+                >
                   {user.role === "provider" ? "My business" : "My bookings"}
                 </NavLink>
                 <span className="hidden px-2 text-sm text-stone-500 lg:inline">
@@ -77,7 +85,7 @@ export default function Layout() {
               </>
             ) : (
               <>
-                <NavLink to="/login" className={link}>
+                <NavLink to="/login" className={link} onClick={closeMenu}>
                   Log in
                 </NavLink>
                 <Link to="/register" className="btn-primary btn-sm md:ml-1">
