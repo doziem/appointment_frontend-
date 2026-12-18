@@ -10,7 +10,7 @@ const Profile = () => {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    api("/profile")
+    api("/provider/me")
       .then((p) =>
         setForm({
           ...p,
@@ -33,7 +33,7 @@ const Profile = () => {
     setBusy(true);
     setError("");
     try {
-      await api("/profile", {
+      await api("/provider/me", {
         method: "PUT",
         body: {
           business_name: form.business_name,

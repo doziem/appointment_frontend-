@@ -37,7 +37,7 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-sand-200 bg-sand-50/90 backdrop-blur">
-        <div className="mx-auto flex w-[90%] items-center justify-between px-3 py-3 sm:w-[85%] sm:px-4 min-[770px]:max-[976px]:w-[95%] min-[977px]:w-[85%] lg:w-[70%]">
+        <div className="mx-auto flex w-[90%] items-center justify-between px-3 py-3 sm:w-[85%] sm:px-4 min-[770px]:max-[976px]:w-[90%] min-[977px]:w-[85%] lg:w-[70%]">
           <Logo />
           <button
             className="rounded-md p-2 lg:hidden"
@@ -96,7 +96,7 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-[90%] flex-1 px-3 py-6 sm:w-[85%] sm:px-4 sm:py-8 min-[770px]:max-[976px]:w-[95%] min-[977px]:w-[85%] lg:w-[70%]">
+      <main className="mx-auto w-[90%] flex-1 px-3 py-6 sm:w-[85%] sm:px-4 sm:py-8 min-[770px]:max-[976px]:w-[90%] min-[977px]:w-[85%] lg:w-[70%]">
         <Outlet />
       </main>
       <footer className="border-t border-sand-200 py-6 text-center text-sm text-stone-500">
