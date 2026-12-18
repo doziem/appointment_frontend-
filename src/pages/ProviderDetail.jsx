@@ -403,7 +403,9 @@ export default function ProviderDetail() {
           )}
         </section>
       </div>
-      <BookingPanel key={p.id} provider={p} />
+      <div className="w-full lg:w-auto">
+        <BookingPanel key={p.id} provider={p} />
+      </div>
     </div>
   );
 }
