@@ -41,20 +41,20 @@ export default function Home() {
 
   return (
     <div className="space-y-16">
-      <section className="rounded-3xl bg-brand-900 px-6 py-14 text-white sm:px-12 sm:py-20">
+      <section className="w-full rounded-3xl bg-brand-900 px-6 py-12 text-white sm:px-8 sm:py-16 lg:px-10">
         <p className="text-sm font-semibold uppercase tracking-wider text-brand-200">
           Appointments, simplified
         </p>
-        <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-tight !text-white sm:text-5xl">
+        <h1 className="mt-3 max-w-xl text-4xl font-bold leading-tight !text-white sm:text-5xl">
           Book the right professional, at the right time.
         </h1>
-        <p className="mt-4 max-w-xl text-brand-100">
+        <p className="mt-4 max-w-lg text-brand-100">
           Tutors, barbers, photographers and more — see availability, request a
           slot and manage every booking in one place.
         </p>
         <form
           onSubmit={search}
-          className="mt-8 flex max-w-xl flex-col gap-2 sm:flex-row"
+          className="mt-8 flex max-w-lg flex-col gap-2 sm:flex-row"
         >
           <input
             value={query}
