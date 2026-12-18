@@ -40,7 +40,7 @@ function BookingPanel({ provider }) {
 
   const loadSlots = useCallback(() => {
     if (!serviceId || !date) return;
-    api(`/providers/${provider.id}/slots?service_id=${serviceId}&date=${date}`)
+    api(`/provider/${provider.id}/slots?service_id=${serviceId}&date=${date}`)
       .then((r) => setSlots(r.slots))
       .catch((e) => {
         setSlots([]);
@@ -57,7 +57,7 @@ function BookingPanel({ provider }) {
     setBusy(true);
     setError("");
     try {
-      const appt = await api("/appointments", {
+      const appt = await api("/appointment", {
         method: "POST",
         body: {
           service_id: serviceId,
@@ -273,9 +273,18 @@ export default function ProviderDetail() {
   });
   useEffect(() => {
     let active = true;
-    api(`/providers/${id}`)
+    api(`/provider/${id}`)
       .then((provider) => {
-        if (active) setRequest({ id, provider, error: "" });
+        if (active) {
+          setRequest({
+            id,
+            provider: {
+              ...provider,
+              availability: provider.hours || [],
+            },
+            error: "",
+          });
+        }
       })
       .catch((e) => {
         if (active) {
