@@ -321,7 +321,7 @@ export default function ProviderDetail() {
   const order = [1, 2, 3, 4, 5, 6, 0];
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
+    <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_400px]">
       <div className="w-full space-y-8">
         <div className="w-full">
           <Link
@@ -330,7 +330,7 @@ export default function ProviderDetail() {
           >
             ← All professionals
           </Link>
-          <div className="mt-3 flex items-center gap-4">
+          <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-center">
             <div
               className="grid h-16 w-16 place-items-center rounded-2xl bg-brand-100 text-2xl font-bold text-brand-700"
               aria-hidden="true"
@@ -354,7 +354,7 @@ export default function ProviderDetail() {
             {p.services.map((s) => (
               <li
                 key={s.id}
-                className="flex items-start justify-between gap-4 p-4"
+                className="flex flex-col gap-4 p-4 lg:flex-row lg:items-start lg:justify-between"
               >
                 <div>
                   <p className="font-semibold">{s.name}</p>
@@ -378,7 +378,7 @@ export default function ProviderDetail() {
               Hours haven’t been set yet.
             </p>
           ) : (
-            <dl className="card grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+            <dl className="card flex flex-col gap-y-2 text-sm lg:grid lg:grid-cols-2 lg:gap-x-8">
               {order.map((i) => (
                 <div
                   key={i}
