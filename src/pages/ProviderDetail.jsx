@@ -406,7 +406,6 @@ export default function ProviderDetail() {
         </section>
       </div>
 
-      {/* sticky lives on the wrapper, and self-start stops the grid from stretching it */}
       <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <BookingPanel key={p.id} provider={p} />
       </div>
