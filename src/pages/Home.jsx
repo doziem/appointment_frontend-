@@ -82,7 +82,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:ml-auto">
+          <div className="relative w-full lg:max-w-[440px] lg:justify-self-end">
             <div className="absolute -inset-4 rounded-[2rem] bg-brand-500/20 blur-2xl" />
             <div className="relative rounded-3xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-sm sm:p-6">
               <div className="flex items-center justify-between">
