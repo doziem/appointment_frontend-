@@ -322,8 +322,8 @@ export default function ProviderDetail() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
-      <div className="space-y-8">
-        <div>
+      <div className="w-full space-y-8">
+        <div className="w-full">
           <Link
             to="/providers"
             className="text-sm text-stone-500 hover:text-stone-800"
@@ -348,7 +348,7 @@ export default function ProviderDetail() {
           {p.bio && <p className="mt-4 max-w-2xl text-stone-700">{p.bio}</p>}
         </div>
 
-        <section>
+        <section className="w-full">
           <h2 className="mb-3 text-xl font-bold">Services & prices</h2>
           <ul className="divide-y divide-sand-200 rounded-2xl border border-sand-200 bg-white">
             {p.services.map((s) => (
@@ -371,7 +371,7 @@ export default function ProviderDetail() {
           </ul>
         </section>
 
-        <section>
+        <section className="w-full">
           <h2 className="mb-3 text-xl font-bold">Weekly hours</h2>
           {p.availability.length === 0 ? (
             <p className="text-sm text-stone-500">
