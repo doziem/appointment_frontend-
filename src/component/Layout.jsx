@@ -37,10 +37,10 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-sand-200 bg-sand-50/90 backdrop-blur">
-        <div className="mx-auto flex w-[70%] items-center justify-between px-4 py-3">
+        <div className="mx-auto flex w-[90%] items-center justify-between px-3 py-3 sm:w-[85%] sm:px-4 md:w-[80%] lg:w-[70%]">
           <Logo />
           <button
-            className="rounded-md p-2 md:hidden"
+            className="rounded-md p-2 lg:hidden"
             aria-label="Menu"
             aria-expanded={open}
             onClick={toggleMenu}
@@ -59,7 +59,7 @@ export default function Layout() {
             </svg>
           </button>
           <nav
-            className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-1 border-b border-sand-200 bg-sand-50 px-4 py-3 md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0`}
+            className={`${open ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-1 border-b border-sand-200 bg-sand-50 px-4 py-3 lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0`}
           >
             <NavLink to="/providers" className={link} onClick={closeMenu}>
               Find a professional
@@ -96,7 +96,7 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-[70%] flex-1 px-4 py-8">
+      <main className="mx-auto w-[90%] flex-1 px-3 py-6 sm:w-[85%] sm:px-4 sm:py-8 md:w-[80%] lg:w-[70%]">
         <Outlet />
       </main>
       <footer className="border-t border-sand-200 py-6 text-center text-sm text-stone-500">

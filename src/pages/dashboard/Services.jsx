@@ -121,7 +121,7 @@ const Services = () => {
             onChange={set("description")}
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Duration (min)" hint="5–600">
             <input
               className="input"
