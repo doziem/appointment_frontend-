@@ -321,15 +321,16 @@ export default function ProviderDetail() {
   const order = [1, 2, 3, 4, 5, 6, 0];
 
   return (
-    <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_400px]">
-      <div className="w-full space-y-8">
-        <div className="w-full">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="min-w-0 space-y-8">
+        <div>
           <Link
             to="/providers"
             className="text-sm text-stone-500 hover:text-stone-800"
           >
             ← All professionals
           </Link>
+
           <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-center">
             <div
               className="grid h-16 w-16 place-items-center rounded-2xl bg-brand-100 text-2xl font-bold text-brand-700"
@@ -345,16 +346,17 @@ export default function ProviderDetail() {
               </p>
             </div>
           </div>
+
           {p.bio && <p className="mt-4 max-w-2xl text-stone-700">{p.bio}</p>}
         </div>
 
-        <section className="w-full">
+        <section>
           <h2 className="mb-3 text-xl font-bold">Services & prices</h2>
           <ul className="divide-y divide-sand-200 rounded-2xl border border-sand-200 bg-white">
             {p.services.map((s) => (
               <li
                 key={s.id}
-                className="flex flex-col gap-4 p-4 lg:flex-row lg:items-start lg:justify-between"
+                className="flex flex-col gap-3 p-4 lg:flex-row lg:items-start lg:justify-between lg:gap-4"
               >
                 <div>
                   <p className="font-semibold">{s.name}</p>
@@ -365,20 +367,20 @@ export default function ProviderDetail() {
                     {duration(s.duration_minutes)}
                   </p>
                 </div>
-                <p className="shrink-0 font-bold">{money(s.price)}</p>
+                <p className="font-bold lg:shrink-0">{money(s.price)}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="w-full">
+        <section>
           <h2 className="mb-3 text-xl font-bold">Weekly hours</h2>
           {p.availability.length === 0 ? (
             <p className="text-sm text-stone-500">
               Hours haven’t been set yet.
             </p>
           ) : (
-            <dl className="card flex flex-col gap-y-2 text-sm lg:grid lg:grid-cols-2 lg:gap-x-8">
+            <dl className="card grid grid-cols-1 gap-y-2 text-sm lg:grid-cols-2 lg:gap-x-8">
               {order.map((i) => (
                 <div
                   key={i}
@@ -403,7 +405,9 @@ export default function ProviderDetail() {
           )}
         </section>
       </div>
-      <div className="w-full lg:w-auto">
+
+      {/* sticky lives on the wrapper, and self-start stops the grid from stretching it */}
+      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <BookingPanel key={p.id} provider={p} />
       </div>
     </div>
