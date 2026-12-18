@@ -299,7 +299,7 @@ export default function ProviderDetail() {
       active = false;
     };
   }, [id]);
-  const p = request.id === id ? request.provider : null;
+  const provider = request.id === id ? request.provider : null;
   const error = request.id === id ? request.error : "";
 
   if (error === "not-found")
@@ -312,16 +312,16 @@ export default function ProviderDetail() {
       </div>
     );
   if (error) return <Alert>{error}</Alert>;
-  if (!p) return <Spinner />;
+  if (!provider) return <Spinner />;
 
   const byDay = DAY_NAMES.map((name, i) => ({
     name,
-    windows: p.availability.filter((a) => a.day_of_week === i),
+    windows: provider.availability.filter((a) => a.day_of_week === i),
   }));
   const order = [1, 2, 3, 4, 5, 6, 0];
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_600px]">
       <div className="min-w-0 space-y-8">
         <div>
           <Link
@@ -336,24 +336,26 @@ export default function ProviderDetail() {
               className="grid h-16 w-16 place-items-center rounded-2xl bg-brand-100 text-2xl font-bold text-brand-700"
               aria-hidden="true"
             >
-              {p.business_name[0].toUpperCase()}
+              {provider.business_name[0].toUpperCase()}
             </div>
             <div>
-              <h1 className="text-3xl font-bold">{p.business_name}</h1>
+              <h1 className="text-3xl font-bold">{provider.business_name}</h1>
               <p className="text-stone-500">
-                {p.category}
-                {p.location ? ` · ${p.location}` : ""}
+                {provider.category}
+                {provider.location ? ` · ${provider.location}` : ""}
               </p>
             </div>
           </div>
 
-          {p.bio && <p className="mt-4 max-w-2xl text-stone-700">{p.bio}</p>}
+          {provider.bio && (
+            <p className="mt-4 max-w-2xl text-stone-700">{provider.bio}</p>
+          )}
         </div>
 
         <section>
           <h2 className="mb-3 text-xl font-bold">Services & prices</h2>
           <ul className="divide-y divide-sand-200 rounded-2xl border border-sand-200 bg-white">
-            {p.services.map((s) => (
+            {provider.services.map((s) => (
               <li
                 key={s.id}
                 className="flex flex-col gap-3 p-4 lg:flex-row lg:items-start lg:justify-between lg:gap-4"
@@ -375,7 +377,7 @@ export default function ProviderDetail() {
 
         <section>
           <h2 className="mb-3 text-xl font-bold">Weekly hours</h2>
-          {p.availability.length === 0 ? (
+          {provider.availability.length === 0 ? (
             <p className="text-sm text-stone-500">
               Hours haven’t been set yet.
             </p>
@@ -407,7 +409,7 @@ export default function ProviderDetail() {
       </div>
 
       <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
-        <BookingPanel key={p.id} provider={p} />
+        <BookingPanel key={provider.id} provider={provider} />
       </div>
     </div>
   );
