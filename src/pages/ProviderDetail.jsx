@@ -321,7 +321,7 @@ export default function ProviderDetail() {
   const order = [1, 2, 3, 4, 5, 6, 0];
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_600px]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_50%]">
       <div className="min-w-0 space-y-8">
         <div>
           <Link
@@ -408,7 +408,7 @@ export default function ProviderDetail() {
         </section>
       </div>
 
-      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+      <div className="w-full min-w-0 lg:sticky lg:top-24 lg:self-start">
         <BookingPanel key={provider.id} provider={provider} />
       </div>
     </div>
