@@ -7,6 +7,7 @@ const API_ORIGIN = (
 const BASE = `${API_ORIGIN}/api/v1`;
 
 const TOKEN_KEY = 'appointment_token';
+const USER_KEY = 'appointment_user';
 
 export const getToken = () => {
     try { return localStorage.getItem(TOKEN_KEY); }
@@ -16,6 +17,24 @@ export const setToken = (t) => {
     try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }
     catch {
     //
+    }
+};
+
+export const getStoredUser = () => {
+    try {
+        const value = localStorage.getItem(USER_KEY);
+        return value ? JSON.parse(value) : null;
+    } catch {
+        return null;
+    }
+};
+
+export const setStoredUser = (user) => {
+    try {
+        if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+        else localStorage.removeItem(USER_KEY);
+    } catch {
+        // Storage can be unavailable in privacy-restricted browsers.
     }
 };
 

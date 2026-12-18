@@ -6,27 +6,28 @@ import {
   useMemo,
   useState,
 } from "react";
-import { api, getToken, setToken } from "../lib/api.js";
+import {
+  api,
+  getStoredUser,
+  getToken,
+  setStoredUser,
+  setToken,
+} from "../lib/api.js";
 
 const AuthContext = createContext(null);
 
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(!!getToken());
-
-  useEffect(() => {
-    if (!getToken()) return;
-    api("/auth/me")
-      .then((r) => setUser(r.user))
-      .catch(() => setToken(null))
-      .finally(() => setLoading(false));
-  }, []);
+  const [user, setUser] = useState(() =>
+    getToken() ? getStoredUser() : null,
+  );
+  const [loading] = useState(false);
 
   useEffect(() => {
     const expired = () => {
       setToken(null);
+      setStoredUser(null);
       setUser(null);
     };
     window.addEventListener("auth:expired", expired);
@@ -35,6 +36,7 @@ export function AuthProvider({ children }) {
 
   const finish = useCallback((r) => {
     setToken(r.token);
+    setStoredUser(r.user);
     setUser(r.user);
     return r.user;
   }, []);
@@ -54,6 +56,7 @@ export function AuthProvider({ children }) {
   );
   const logout = useCallback(() => {
     setToken(null);
+    setStoredUser(null);
     setUser(null);
   }, []);
 
